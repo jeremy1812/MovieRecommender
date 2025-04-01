@@ -1,1 +1,41 @@
+version: '3'
 
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.14.0
+    environment:
+      - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+
+  backend:
+    build: ./backend
+    environment:
+      - ELASTICSEARCH_HOST=elasticsearch
+      - ELASTICSEARCH_PORT=9200
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials.json
+      - GOOGLE_CLOUD_PROJECT=your-project-id
+      - BIGQUERY_DATASET=movie_recommendation
+      - TMDB_API_KEY=your-tmdb-api-key
+      - PORT=8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./credentials.json:/app/credentials.json:ro
+    depends_on:
+      - elasticsearch
+
+  frontend:
+    build: ./frontend
+    environment:
+      - BACKEND_URL=http://backend:8080
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+
+volumes:
+  esdata:
