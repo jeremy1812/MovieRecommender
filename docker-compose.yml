@@ -16,15 +16,15 @@ services:
     environment:
       - ELASTICSEARCH_HOST=elasticsearch
       - ELASTICSEARCH_PORT=9200
-      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials.json
-      - GOOGLE_CLOUD_PROJECT=your-project-id
-      - BIGQUERY_DATASET=movie_recommendation
-      - TMDB_API_KEY=your-tmdb-api-key
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/feisty-reporter-452815-r5-417083de362b.json
+      - GOOGLE_CLOUD_PROJECT=feisty-reporter-452815-r5
+      - BIGQUERY_DATASET=Lab5dataset
+      - TMDB_API_KEY=eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4NzYzODFmMTVjZDIyYjY3ZTQxNGFkMGU5YWFhYmM2ZiIsIm5iZiI6MTc0MDA2NjQ5OS44MzAwMDAyLCJzdWIiOiI2N2I3NGVjM2IzZjhmYjI3YzQxYTI5ZTciLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.42BH8pppyyf3iJWGydJemUayM1QU3K3TuFYBof_wYYY
       - PORT=8080
     ports:
       - "8080:8080"
     volumes:
-      - ./credentials.json:/app/credentials.json:ro
+      - ./feisty-reporter-452815-r5-417083de362b.json:/app/feisty-reporter-452815-r5-417083de362b.json:ro
     depends_on:
       - elasticsearch
 
