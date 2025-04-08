@@ -1,5 +1,15 @@
-Flask==2.2.5
-google-cloud-bigquery==3.10.1
-elasticsearch==8.8.0
-requests==2.31.0
-gunicorn==20.1.0
+# This file is used to install the required packages for the backend.
+flask-cors
+flask
+werkzeug
+elasticsearch
+google-cloud-bigquery
+numpy
+requests
+python-dotenv
+gunicorn
+scikit-learn
+pyarrow
+elasticsearch
+pandas
+db-dtypes
