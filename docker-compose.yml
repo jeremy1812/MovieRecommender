@@ -1,41 +1,60 @@
-version: '3'
+version: "3.9"
 
 services:
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:7.14.0
+    image: elasticsearch:7.17.9
+    container_name: elasticsearch
     environment:
       - discovery.type=single-node
       - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - ingest.geoip.downloader.enabled=false
     ports:
       - "9200:9200"
     volumes:
-      - esdata:/usr/share/elasticsearch/data
+      - es_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null -f http://localhost:9200 || exit 1"]
+      interval: 10s
+      timeout: 15s
+      retries: 5
+      start_period: 120s
 
   backend:
     build: ./backend
+    container_name: backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
     environment:
       - ELASTICSEARCH_HOST=elasticsearch
       - ELASTICSEARCH_PORT=9200
-      - GOOGLE_APPLICATION_CREDENTIALS=/app/feisty-reporter-452815-r5-417083de362b.json
-      - GOOGLE_CLOUD_PROJECT=feisty-reporter-452815-r5
-      - BIGQUERY_DATASET=Lab5dataset
       - TMDB_API_KEY=eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4NzYzODFmMTVjZDIyYjY3ZTQxNGFkMGU5YWFhYmM2ZiIsIm5iZiI6MTc0MDA2NjQ5OS44MzAwMDAyLCJzdWIiOiI2N2I3NGVjM2IzZjhmYjI3YzQxYTI5ZTciLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.42BH8pppyyf3iJWGydJemUayM1QU3K3TuFYBof_wYYY
-      - PORT=8080
-    ports:
-      - "8080:8080"
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/feisty-reporter-452815-r5-417083de362b.json
+      - BIGQUERY_PROJECT_ID=feisty-reporter-452815-r5
+      - BIGQUERY_DATASET=Lab5dataset
+      - STREAMLIT_URL=http://frontend:8501
     volumes:
       - ./feisty-reporter-452815-r5-417083de362b.json:/app/feisty-reporter-452815-r5-417083de362b.json:ro
-    depends_on:
-      - elasticsearch
 
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      
   frontend:
     build: ./frontend
-    environment:
-      - BACKEND_URL=http://backend:8080
+    container_name: frontend
     ports:
       - "8501:8501"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    environment:
+      - API_URL=http://backend:8080
+      - BACKEND_URL=http://backend:8080
 
 volumes:
-  esdata:
+  es_data:
