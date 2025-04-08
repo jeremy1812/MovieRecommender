@@ -1,4 +1,5 @@
 streamlit
+streamlit-searchbox
 pandas
 google-cloud-bigquery
 google-cloud-bigquery-storage
