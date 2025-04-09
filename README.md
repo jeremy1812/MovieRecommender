@@ -1,5 +1,7 @@
 # Movie Recommender Application
 
+![image](https://github.com/user-attachments/assets/bf61e545-f052-4b80-b695-b57bda007e6b)
+
 ## Table of Contents
 1. [Demo](#demo)
 2. [Project Overview](#project-overview)
@@ -132,18 +134,26 @@ The backend leverages:
    - Browse the popular movies section
    - Only do the autocomplete when there is more than 2 letters written
 
+  ![image](https://github.com/user-attachments/assets/ac3319de-81d6-4137-88a9-d9f5ad713123)
+
 2. **View Movie Details**:
-   - Click on "Details" to see comprehensive information about a movie
+   - Click on "Details" to see comprehensive information about a movie (If it doesn't work click a second time to display the details on top of the page)
    - Check ratings, genres, trailer and other metadata
+
+![image](https://github.com/user-attachments/assets/3636a028-545a-4de5-9b4c-1f78e739e6d8)
 
 3. **Get Personalized Recommendations**:
    - Add movies to your selection by clicking "Add"
    - Selected movies appear in the sidebar
    - Click "Get Recommendations" to receive personalized suggestions
 
+![image](https://github.com/user-attachments/assets/ea42d69a-1d08-4ab3-924c-313e7453e1ab)
+
 4. **Manage Your Selection**:
    - Remove individual movies by clicking the "✕" button
    - Use "Remove All Above" to clear your selection
+
+![image](https://github.com/user-attachments/assets/d47e0724-bccd-4fb6-9039-b751a4e6765e)
 
 ## Future Improvements
 
